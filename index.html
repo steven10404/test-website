@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>Steven 的個人展示頁面</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url("./saber.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* 頭像卡片區 */
+        .card {
+            width: 450px;
+            margin: 40px auto;
+            background: rgb(31, 80, 129);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        /* 會左右移動的圖片 */
+        @keyframes move {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(200px); }
+        }
+        .moving {
+            animation: move 2s infinite alternate;
+            margin-top: 40px;
+        }
+
+        /* 打字機效果 */
+        @keyframes typing {
+          from { width: 0 }
+          to { width: 100% }
+        }
+        @keyframes blink {
+          50% { border-color: transparent }
+        }
+        .typing {
+          max-width: 100%;
+          overflow: hidden;
+          white-space: nowrap;
+          border-right: 3px solid;
+          animation: typing 3s steps(26), blink .5s step-end infinite alternate;
+          margin: 40px auto;
+          font-size: 26px;
+          font-weight: bold;
+        }
+
+        /* 按鈕特效 */
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #217dbb;
+            transform: scale(1.08);
+        }
+
+        /* 🎵 圓形音樂按鈕（小改） */
+        .music-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 26px;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🔊 背景音樂（不顯示控制列） -->
+    <audio id="bgm"
+           src="白日 _ King Gnu (covered by 紫咲シオン)【歌ってみた_4K】.mp3"
+           loop autoplay>
+    </audio>
+
+
+    <!-- 🎵 圓形音符按鈕 -->
+    <button id="musicBtn"
+            class="btn music-btn"
+            onclick="toggleMusic()">
+        🎵
+    </button>
+
+    <!-- 打字機介紹 -->
+    <h1 class="typing">Hello，我是 Steven！Love Shion forever&nbsp;&nbsp;</h1>
+
+    <!-- 卡片顯示你的主照片 -->
+    <div class="card">
+        <img src="/G3Cg7ebbMAAe4MH.jpg" alt="你的照片">
+        <p style="font-size:20px; margin-top:15px;">
+            歡迎來到 Steven 的個人展示頁面！
+        </p>
+        <a href="https://www.google.com/search?q=紫咲シオン"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn">
+           搜尋 Shion
+        </a>
+    </div>
+
+    <!-- 會左右移動的小圖片 -->
+    <img src="/1.jpg"
+         class="moving"
+         height="100"
+         style="border-radius: 10px;">
+
+    <!-- 🧠 JavaScript：控制音樂 -->
+    <script>
+        let playing = false;
+        const music = document.getElementById("bgm");
+        music.volume = 0.3;
+        function toggleMusic() {
+            const music = document.getElementById("bgm");
+            const btn = document.getElementById("musicBtn");
+
+            if (!playing) {
+                music.volume = 0.2;   // ⭐ 預設音量（0 ~ 1）
+                music.play();
+                btn.textContent = "⏸";
+                playing = true;
+            } else {
+                music.pause();
+                btn.textContent = "🎵";
+                playing = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
